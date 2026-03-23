@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тест координат</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <style>
+        body { margin: 0; padding: 20px; font-family: Arial; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .map { width: 100%; height: 400px; border: 2px solid black; margin: 10px 0; }
+        .info { padding: 10px; background: #f0f0f0; margin: 10px 0; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Тест координат карты</h1>
+    
+    <h2>1️⃣ Текущий формат: [55.0183, 82.8874] (широта, долгота)</h2>
+    <div class="info">Сибирь-Арена (ID 20): ул. Немировича-Данченко, 160</div>
+    <div id="map1" class="map"></div>
+    
+    <h2>2️⃣ Обратный формат: [82.8874, 55.0183] (долгота, широта)</h2>
+    <div class="info">Если координаты даны в обратном порядке...</div>
+    <div id="map2" class="map"></div>
+    
+    <h2>3️⃣ Правильный центр Новосибирска</h2>
+    <div class="info">Центр: [55.0084, 82.9357] - это должно быть в центре обеих карт</div>
+    <div id="map3" class="map"></div>
+</div>
+
+<script>
+// Карта 1: Текущий формат
+const map1 = L.map('map1').setView([55.0084, 82.9357], 12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(map1);
+L.circleMarker([55.0183, 82.8874], {radius: 8, color: 'red', fill: true}).addTo(map1).bindPopup('Сибирь-Арена [55.0183, 82.8874]');
+
+// Карта 2: Обратный формат
+const map2 = L.map('map2').setView([55.0084, 82.9357], 12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(map2);
+L.circleMarker([82.8874, 55.0183], {radius: 8, color: 'blue', fill: true}).addTo(map2).bindPopup('Сибирь-Арена [82.8874, 55.0183] - ОБРАТНЫЙ ПОРЯДОК');
+
+// Карта 3: Центр
+const map3 = L.map('map3').setView([55.0084, 82.9357], 12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(map3);
+L.circleMarker([55.0084, 82.9357], {radius: 8, color: 'green', fill: true}).addTo(map3).bindPopup('Центр Новосибирска [55.0084, 82.9357]');
+</script>
+</body>
+</html>
