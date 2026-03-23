@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/sport-nsk/static/css/main.b85be085.css",
-    "main.js": "/sport-nsk/static/js/main.7c8a28bb.js",
+    "main.js": "/sport-nsk/static/js/main.53e46de8.js",
     "index.html": "/sport-nsk/index.html",
     "main.b85be085.css.map": "/sport-nsk/static/css/main.b85be085.css.map",
-    "main.7c8a28bb.js.map": "/sport-nsk/static/js/main.7c8a28bb.js.map"
+    "main.53e46de8.js.map": "/sport-nsk/static/js/main.53e46de8.js.map"
   },
   "entrypoints": [
     "static/css/main.b85be085.css",
-    "static/js/main.7c8a28bb.js"
+    "static/js/main.53e46de8.js"
   ]
 }
